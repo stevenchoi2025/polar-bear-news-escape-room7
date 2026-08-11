@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>〈新聞報道（一）〉北極冰原閱讀密室逃脫</title>
+    <meta name="description" content="〈新聞報道（一）〉閱讀理解密室逃脫，訓練學生分辨事實與意見，關注全球暖化與北極熊保育。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════
+   RESET & VARIABLES
+   (可自訂色調以配合不同教材的主題風格)
+   專屬助手: CSS 變數控制主題色彩
+   ══════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --sky-top:    #0f4c81; /* 天空背景頂部色值 */
+    --sky-mid:    #5dade2; /* 天空背景中部色值 */
+    --sky-bot:    #d6efff; /* 天空背景底部色值 */
+    --sun:        #fff3a3; /* 陽光色值 */
+    --white:      #12354a;
+    --gray:       #426f8f;
+    --card-bg:    rgba(255,255,255,0.72);
+    --card-border:rgba(255,255,255,0.9);
+    --gold:       #f6c453;
+    --gold-dark:  #b7791f;
+    --ok:         #16a34a;
+    --ok-bg:      rgba(22,163,74,0.1);
+    --ng:         #dc2626;
+    --ng-bg:      rgba(220,38,38,0.1);
+    --shadow:     rgba(15,76,129,0.20);
+    --text-dark:  #12354a;
+    --text-mid:   #185f92;
+    --text-lite:  #426f8f;
+}
+
+html { scroll-behavior: smooth; }
+body {
+    min-height: 100vh;
+    font-family: 'Noto Sans TC', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: var(--sky-top);
+}
+
+/* ══════════════════════════════════
+   SKY BACKGROUND
+   ══════════════════════════════════ */
+.sky-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: linear-gradient(180deg,
+        var(--sky-top) 0%,
+        var(--sky-mid) 40%,
+        var(--sky-bot) 80%,
+        #ffffff 100%);
+    overflow: hidden;
+}
+
+/* Sun */
+.sun {
+    position: absolute;
+    top: -60px; right: 10%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #fff9c4 0%, var(--sun) 40%, #FF8F00 80%, transparent 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 80px 30px rgba(255,214,0,0.5), 0 0 160px 60px rgba(255,214,0,0.2);
+    animation: sunRise 3s ease-out both;
+}
+@keyframes sunRise {
+    from { transform: translateY(60px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Sun rays */
+.sun-rays {
+    position: absolute;
+    top: -90px; right: calc(10% - 70px);
+    width: 340px; height: 340px;
+    animation: spinRays 20s linear infinite;
+}
+.sun-rays::before, .sun-rays::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-conic-gradient(
+        rgba(255,214,0,0.18) 0deg 10deg,
+        transparent 10deg 20deg
+    );
+    border-radius: 50%;
+}
+@keyframes spinRays { to { transform: rotate(360deg); } }
+
+/* Clouds */
+.clouds-layer { position: absolute; inset: 0; pointer-events: none; }
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.9;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.08));
+    animation: driftCloud linear infinite;
+}
+.cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+.c1 { width:160px;height:50px; top:8%; left:-180px; animation-duration:32s; animation-delay:0s; }
+.c1::before { width:80px;height:70px; top:-35px; left:20px; }
+.c1::after  { width:60px;height:55px; top:-28px; left:65px; }
+
+.c2 { width:220px;height:60px; top:15%; left:-250px; animation-duration:45s; animation-delay:-14s; opacity:0.85; }
+.c2::before { width:100px;height:80px; top:-40px; left:30px; }
+.c2::after  { width:75px; height:65px; top:-32px; left:95px; }
+
+.c3 { width:120px;height:40px; top:5%;  left:-140px; animation-duration:28s; animation-delay:-7s; opacity:0.75; }
+.c3::before { width:60px;height:55px; top:-28px; left:15px; }
+.c3::after  { width:50px;height:45px; top:-22px; left:52px; }
+
+.c4 { width:180px;height:55px; top:22%; left:-200px; animation-duration:38s; animation-delay:-21s; }
+.c4::before { width:90px;height:75px; top:-38px; left:25px; }
+.c4::after  { width:65px;height:55px; top:-28px; left:80px; }
+
+.c5 { width:140px;height:45px; top:30%; left:-160px; animation-duration:42s; animation-delay:-30s; opacity:0.8; }
+.c5::before { width:70px;height:60px; top:-30px; left:18px; }
+.c5::after  { width:55px;height:48px; top:-24px; left:60px; }
+
+@keyframes driftCloud {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(100vw + 300px)); }
+}
+
+.sky-ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(180deg, transparent, rgba(144,202,249,0.4));
+}
+
+/* ══════════════════════════════════
+   SOUND TOGGLE
+   ══════════════════════════════════ */
+.sound-btn {
+    position: fixed;
+    top: 1.3rem; right: 1.3rem;
+    z-index: 200;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+.sound-btn:hover { background: rgba(255,255,255,0.95); transform: scale(1.08); }
+
+/* Einstein / Characters */
+.character-wrap {
+    position: fixed;
+    bottom: 0; right: 1.5rem;
+    z-index: 100;
+    width: 130px;
+    pointer-events: none;
+    animation: characterSway 4s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+.character-wrap img {
+    width: 100%; display: block;
+    filter: contrast(1.05) saturate(1.1);
+}
+@keyframes characterSway {
+    0%,100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg);  }
+}
+
+/* ══════════════════════════════════
+   TRANSITION OVERLAY
+   ══════════════════════════════════ */
+.overlay {
+    position: fixed; inset: 0;
+    background: rgba(255,255,255,0.85);
+    z-index: 500;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.32s ease;
+    backdrop-filter: blur(4px);
+}
+.overlay.on { opacity: 1; pointer-events: all; }
+
+/* ══════════════════════════════════
+   SCREEN SYSTEM
+   ══════════════════════════════════ */
+.screen {
+    position: relative; z-index: 10;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2.5rem 1.5rem;
+    animation: screenIn 0.5s ease both;
+}
+.screen.hidden { display: none; }
+@keyframes screenIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════
+   HOME SCREEN
+   ══════════════════════════════════ */
+.home-hero {
+    text-align: center;
+    margin-bottom: 2.8rem;
+}
+.home-eyebrow {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.4em;
+    margin-bottom: 1rem;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.home-main-title {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: #fff;
+    text-shadow:
+        0 3px 20px rgba(0,0,0,0.2),
+        0 0 60px rgba(255,255,255,0.4);
+    letter-spacing: 0.25em;
+    line-height: 1.1;
+}
+.home-sub-title {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.45em;
+    margin-top: 0.4rem;
+}
+.home-desc {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.8);
+    margin-top: 1.1rem;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.sel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+    width: 100%; max-width: 760px;
+    margin-bottom: 2.5rem;
+}
+.sel-panel {
+    background: rgba(255,255,255,0.78);
+    border: 2px solid rgba(255,255,255,0.95);
+    border-radius: 22px;
+    padding: 1.6rem;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(30,136,229,0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.sel-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(30,136,229,0.24);
+}
+.sel-head {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-mid);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.1rem;
+}
+.choice-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.choice-btn {
+    display: flex; align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1.1rem;
+    border: 2px solid rgba(37,99,168,0.15);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.6);
+    color: var(--text-dark);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    text-align: left; width: 100%;
+}
+.choice-btn:hover {
+    border-color: rgba(30,136,229,0.5);
+    background: rgba(227,242,253,0.8);
+    transform: translateX(3px);
+}
+.choice-btn.picked {
+    border-color: var(--sky-top);
+    background: rgba(30,136,229,0.12);
+    color: var(--sky-top);
+    box-shadow: 0 0 0 3px rgba(30,136,229,0.15);
+}
+.choice-icon { font-size: 1.55rem; flex-shrink: 0; }
+.choice-info { flex: 1; }
+.choice-name { font-weight: 600; line-height: 1.3; }
+.choice-hint { font-size: 0.73rem; color: var(--text-lite); margin-top: 0.18rem; }
+.choice-btn.picked .choice-hint { color: rgba(30,136,229,0.7); }
+
+.btn-start {
+    padding: 1.05rem 4.5rem;
+    background: linear-gradient(135deg, #1e88e5, #0d47a1);
+    border: none; border-radius: 100px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: #fff; cursor: pointer;
+    letter-spacing: 0.12em;
+    transition: all 0.28s ease;
+    box-shadow: 0 8px 32px rgba(30,136,229,0.4), 0 2px 8px rgba(0,0,0,0.15);
+    position: relative; overflow: hidden;
+}
+.btn-start::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
+    border-radius: inherit;
+}
+.btn-start:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(30,136,229,0.5);
+}
+.btn-start:disabled { opacity: 0.38; cursor: not-allowed; transform: none; }
+
+.divider {
+    width: 100%; max-width: 400px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    margin: 2rem auto 1rem;
+}
+.divider-note { text-align: center; font-size: 0.76rem; color: rgba(255,255,255,0.75); }
+
+/* ══════════════════════════════════
+   BACK BUTTON
+   ══════════════════════════════════ */
+.btn-back {
+    position: fixed;
+    top: 1.3rem; left: 1.3rem; z-index: 200;
+    display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.5rem 1.15rem;
+    background: rgba(255,255,255,0.75);
+    border: 2px solid rgba(255,255,255,0.9);
+    border-radius: 100px;
+    color: var(--text-mid);
+    font-size: 0.82rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+.btn-back:hover { background: rgba(255,255,255,0.95); color: var(--sky-top); }
+
+/* ══════════════════════════════════
+   GAME SCREEN
+   ══════════════════════════════════ */
+.game-inner {
+    width: 100%; max-width: 840px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1.1rem;
+}
+
+.pg-wrap { width: 100%; }
+.pg-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.6rem;
+}
+.pg-level { font-size: 0.82rem; color: #fff; font-weight: 600; letter-spacing: 0.1em; text-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.pg-count  { font-size: 0.78rem; color: rgba(255,255,255,0.8); }
+.pg-track {
+    height: 7px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 10px; overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+.pg-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD600, #FF8F00);
+    border-radius: 10px;
+    transition: width 0.65s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 10px rgba(255,214,0,0.6);
+}
+
+.frag-row {
+    display: flex; gap: 0.55rem;
+    flex-wrap: wrap; justify-content: center; width: 100%;
+}
+.frag-slot {
+    width: 50px; height: 50px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'ZCOOL XiaoWei', serif; font-size: 1.4rem;
+    color: rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px);
+    transition: all 0.4s ease;
+}
+.frag-slot.lit {
+    border-color: var(--sun);
+    color: #1a3a5c;
+    background: rgba(255,214,0,0.85);
+    box-shadow: 0 0 18px rgba(255,214,0,0.7), 0 3px 8px rgba(0,0,0,0.1);
+    animation: slotBurst 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes slotBurst {
+    from { transform: scale(0.3) rotate(-20deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0deg);     opacity: 1; }
+}
+
+.scene-wrap {
+    width: 100%;
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.15rem 1.5rem;
+    background: rgba(255,255,255,0.72);
+    border: 2px solid rgba(255,255,255,0.9);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(30,136,229,0.1);
+}
+.scene-icon { font-size: 1.9rem; flex-shrink: 0; }
+.scene-body { font-size: 0.87rem; color: var(--text-lite); font-style: italic; line-height: 1.75; }
+
+.q-card {
+    width: 100%;
+    background: rgba(255,255,255,0.82);
+    border: 2px solid rgba(255,255,255,0.95);
+    border-radius: 24px;
+    padding: 2.1rem 2.2rem;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 50px rgba(30,136,229,0.15), 0 4px 12px rgba(0,0,0,0.06);
+}
+.q-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    line-height: 1.9; color: var(--text-dark);
+    margin-bottom: 1.8rem;
+}
+.ans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+}
+.ans-btn {
+    display: flex; align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.9rem 1.05rem;
+    border: 2px solid rgba(37,99,168,0.15);
+    background: rgba(255,255,255,0.6);
+    border-radius: 14px;
+    color: var(--text-dark);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer; transition: all 0.2s ease;
+    text-align: left; line-height: 1.5;
+}
+.ans-btn:hover:not(:disabled) {
+    border-color: var(--sky-top);
+    background: rgba(227,242,253,0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(30,136,229,0.15);
+}
+.ans-badge {
+    min-width: 26px; height: 26px;
+    border-radius: 7px;
+    background: rgba(30,136,229,0.12);
+    color: var(--sky-top);
+    font-size: 0.74rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+    transition: background 0.2s ease;
+}
+.ans-btn:hover:not(:disabled) .ans-badge { background: rgba(30,136,229,0.22); }
+.ans-btn.correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+}
+.ans-btn.correct .ans-badge { background: rgba(22,163,74,0.18); color: var(--ok); }
+.ans-btn.wrong {
+    border-color: var(--ng);
+    background: var(--ng-bg);
+    color: var(--ng);
+}
+.ans-btn.wrong .ans-badge { background: rgba(220,38,38,0.18); color: var(--ng); }
+.ans-btn:disabled { cursor: not-allowed; }
+
+.fb-box { width: 100%; padding: 1.2rem 1.6rem; border-radius: 16px; display: none; }
+.fb-box.show { display: block; }
+.fb-box.fb-ok { background: rgba(22,163,74,0.08); border: 2px solid rgba(22,163,74,0.3); }
+.fb-box.fb-ng { background: rgba(220,38,38,0.07); border: 2px solid rgba(220,38,38,0.25); }
+.fb-head { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem; }
+.fb-box.fb-ok .fb-head { color: var(--ok); }
+.fb-box.fb-ng .fb-head { color: var(--ng); }
+.fb-explain { font-size: 0.84rem; color: var(--text-lite); line-height: 1.75; }
+.fb-frag { margin-top: 0.75rem; display: none; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: #d97706; }
+.fb-frag.show { display: flex; }
+.fb-frag-char { font-family: 'ZCOOL XiaoWei', serif; font-size: 1.55rem; color: #d97706; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
+
+.action-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; width: 100%; }
+.btn-next {
+    padding: 0.88rem 3rem;
+    background: linear-gradient(135deg, #1e88e5, #0d47a1);
+    border: none; border-radius: 100px;
+    font-family: 'Noto Serif TC', serif; font-size: 0.95rem; font-weight: 700;
+    color: #fff; cursor: pointer; transition: all 0.25s ease;
+    box-shadow: 0 6px 24px rgba(30,136,229,0.35);
+    display: none;
+}
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(30,136,229,0.45); }
+.btn-retry {
+    padding: 0.88rem 3rem;
+    background: transparent;
+    border: 2px solid rgba(220,38,38,0.4);
+    border-radius: 100px;
+    font-family: 'Noto Serif TC', serif; font-size: 0.95rem;
+    color: var(--ng); cursor: pointer; transition: all 0.25s ease;
+    display: none;
+}
+.btn-retry:hover { background: var(--ng-bg); border-color: var(--ng); }
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    15%  { transform: translateX(-9px); }
+    30%  { transform: translateX(9px); }
+    45%  { transform: translateX(-6px); }
+    60%  { transform: translateX(6px); }
+    75%  { transform: translateX(-3px); }
+    90%  { transform: translateX(3px); }
+}
+.shaking { animation: shake 0.48s ease; }
+
+/* ══════════════════════════════════
+   NAME INPUT SCREEN
+   ══════════════════════════════════ */
+.name-wrap {
+    text-align: center;
+    max-width: 520px; width: 100%;
+}
+.name-icon { font-size: 4rem; margin-bottom: 1.2rem; animation: bounce 1s ease infinite alternate; }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+.name-title {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    margin-bottom: 0.6rem;
+}
+.name-sub { font-size: 0.9rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem; }
+.name-card {
+    background: rgba(255,255,255,0.82);
+    border: 2px solid rgba(255,255,255,0.95);
+    border-radius: 24px;
+    padding: 2.2rem 2rem;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 50px rgba(30,136,229,0.18);
+    margin-bottom: 1.5rem;
+}
+.name-label {
+    font-size: 0.88rem; color: var(--text-mid); font-weight: 600;
+    margin-bottom: 0.8rem; display: block; text-align: left;
+}
+.name-input {
+    width: 100%; padding: 0.9rem 1.2rem;
+    border: 2px solid rgba(30,136,229,0.25);
+    border-radius: 12px;
+    font-family: 'Noto Serif TC', serif; font-size: 1.2rem;
+    color: var(--text-dark);
+    background: rgba(255,255,255,0.9);
+    outline: none; transition: all 0.22s ease;
+    text-align: center; letter-spacing: 0.08em;
+}
+.name-input:focus { border-color: var(--sky-top); box-shadow: 0 0 0 3px rgba(30,136,229,0.15); }
+.btn-confirm {
+    padding: 1rem 4rem;
+    background: linear-gradient(135deg, #FFD600, #FF8F00);
+    border: none; border-radius: 100px;
+    font-family: 'Noto Serif TC', serif; font-size: 1.1rem; font-weight: 700;
+    color: #1a1a00; cursor: pointer; transition: all 0.28s ease;
+    box-shadow: 0 8px 28px rgba(255,214,0,0.45);
+    margin-top: 1.2rem;
+}
+.btn-confirm:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,214,0,0.55); }
+.btn-confirm:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+/* ══════════════════════════════════
+   VICTORY / CERTIFICATE SCREEN
+   ══════════════════════════════════ */
+.victory-wrap { text-align: center; max-width: 720px; width: 100%; }
+.victory-icon { font-size: 4.5rem; margin-bottom: 1rem; display: inline-block; animation: bounce 1s ease infinite alternate; }
+.victory-title {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,0.2);
+    margin-bottom: 0.5rem;
+}
+.victory-sub { font-size: 0.9rem; color: rgba(255,255,255,0.85); margin-bottom: 2rem; }
+
+.cert-box {
+    position: relative;
+    background: linear-gradient(160deg, #fffde7 0%, #fff9c4 40%, #fff8e1 100%);
+    border: 3px solid #FFD600;
+    border-radius: 24px;
+    padding: 2.8rem 2.2rem;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(255,214,0,0.3), 0 8px 24px rgba(0,0,0,0.1);
+}
+.cert-box::before {
+    content: '';
+    position: absolute; inset: 8px;
+    border: 1.5px dashed rgba(255,193,7,0.4);
+    border-radius: 18px;
+    pointer-events: none;
+}
+.cert-header {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: 0.75rem;
+    color: rgba(180,120,0,0.7);
+    letter-spacing: 0.5em;
+    margin-bottom: 1.5rem;
+}
+.cert-title-zh {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: #7b4f00;
+    margin-bottom: 0.5rem;
+}
+.cert-student-name {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: #1565c0;
+    text-shadow: 0 2px 8px rgba(21,101,192,0.2);
+    margin: 0.5rem 0;
+    letter-spacing: 0.1em;
+}
+.cert-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.95rem; color: #5a3e00;
+    line-height: 1.9; margin: 0.8rem 0;
+}
+.cert-divider {
+    width: 140px; height: 2px;
+    background: linear-gradient(90deg, transparent, #FFD600, transparent);
+    margin: 1.2rem auto;
+}
+.cert-chars {
+    display: flex; justify-content: center;
+    gap: 0.65rem; flex-wrap: wrap; margin: 1rem 0;
+}
+.cert-char {
+    width: 56px; height: 56px;
+    border: 2px solid rgba(255,193,7,0.6);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'ZCOOL XiaoWei', serif; font-size: 1.9rem;
+    color: #7b4f00;
+    background: rgba(255,214,0,0.15);
+    animation: certFloat 3.5s ease-in-out infinite;
+}
+@keyframes certFloat {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+.cert-phrase {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: #7b4f00; letter-spacing: 0.15em; margin: 0.5rem 0;
+}
+.cert-score { font-size: 0.88rem; color: #5a3e00; margin: 0.3rem 0; }
+.cert-date { font-size: 0.8rem; color: rgba(90,62,0,0.65); margin-top: 0.3rem; }
+.cert-seal {
+    position: absolute; bottom: 1.5rem; right: 2rem;
+    width: 72px; height: 72px;
+    border: 3px solid rgba(255,150,0,0.55);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'ZCOOL XiaoWei', serif; font-size: 0.75rem;
+    color: rgba(180,80,0,0.75); letter-spacing: 0.05em;
+    text-align: center; line-height: 1.5;
+    background: rgba(255,214,0,0.12);
+    box-shadow: inset 0 0 0 2px rgba(255,193,7,0.25);
+}
+
+.quote-block {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.9rem; color: rgba(255,255,255,0.88);
+    line-height: 2; margin-bottom: 2rem;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.quote-attr { font-size: 0.78rem; color: rgba(255,255,255,0.65); }
+.final-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-home {
+    padding: 0.88rem 2.6rem;
+    background: rgba(255,255,255,0.9);
+    border: none; border-radius: 100px;
+    font-family: 'Noto Serif TC', serif; font-size: 0.95rem; font-weight: 700;
+    color: var(--sky-top); cursor: pointer; transition: all 0.25s ease;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+}
+.btn-home:hover { transform: translateY(-2px); background: #fff; }
+.btn-replay {
+    padding: 0.88rem 2.6rem;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 100px;
+    font-family: 'Noto Serif TC', serif; font-size: 0.95rem;
+    color: #fff; cursor: pointer; transition: all 0.25s ease;
+}
+.btn-replay:hover { background: rgba(255,255,255,0.15); }
+
+/* Confetti */
+.confetti-p {
+    position: fixed; pointer-events: none; z-index: 999;
+    animation: cFall var(--dur,3s) ease-in var(--dl,0s) forwards;
+}
+@keyframes cFall {
+    0%   { transform: translateY(-15px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(108vh) rotate(560deg); opacity: 0; }
+}
+
+
+/* 大字體與低干擾調整：適合讀寫障礙及專注力不足學生 */
+body { font-size: 20px; line-height: 1.85; }
+.home-eyebrow { font-size: 1.05rem; letter-spacing: 0.18em; }
+.home-main-title { font-size: clamp(3.2rem, 8vw, 5.8rem); letter-spacing: 0.12em; }
+.home-sub-title { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: 0.18em; }
+.home-desc, .divider-note, .choice-hint, .scene-body, .fb-explain, .victory-sub, .name-sub { font-size: 1.05rem; }
+.choice-name, .sel-head, .pg-level, .pg-count, .fb-head { font-size: 1.1rem; }
+.choice-btn, .ans-btn { font-size: 1.08rem; line-height: 1.75; padding: 1.1rem 1.2rem; }
+.q-text { font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.9; font-weight: 700; }
+.q-card { max-width: 920px; }
+.scene-wrap { background: rgba(255,255,255,0.86); }
+.ans-grid { grid-template-columns: 1fr; }
+.ans-badge { min-width: 34px; height: 34px; font-size: 0.95rem; }
+.btn-start, .btn-next, .btn-retry, .btn-confirm, .btn-home, .btn-replay { font-size: 1.15rem; }
+.frag-slot { width: 58px; height: 58px; font-size: 1.7rem; }
+.character-wrap { width: 150px; }
+.cloud { opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+
+@media (max-width: 600px) {
+    .sel-grid  { grid-template-columns: 1fr; }
+    .ans-grid  { grid-template-columns: 1fr; }
+    .q-card    { padding: 1.5rem 1.2rem; }
+    .frag-slot { width: 40px; height: 40px; font-size: 1.15rem; }
+    .cert-char { width: 46px; height: 46px; font-size: 1.55rem; }
+    .character-wrap { width: 90px; }
+}
+
+
+/* Accessibility patch: larger text for students with dyslexia / attention needs */
+body { font-size: 20px; }
+.home-desc, .choice-name, .choice-hint, .pg-level, .pg-count, .scene-body, .fb-explain, .fb-head, .name-sub, .cert-text, .cert-score, .cert-date { font-size: 1.08rem; }
+.q-text { font-size: clamp(1.35rem, 3vw, 1.65rem); line-height: 1.85; }
+.ans-btn { font-size: clamp(1.15rem, 2.4vw, 1.35rem); line-height: 1.65; padding: 1.05rem 1.2rem; }
+.choice-btn { font-size: 1.15rem; padding: 1.05rem 1.2rem; }
+.btn-start, .btn-next, .btn-retry, .btn-confirm, .btn-home, .btn-replay { font-size: 1.2rem; }
+@media (max-width: 780px) { .ans-grid { grid-template-columns: 1fr; } .q-card { padding: 1.6rem 1.2rem; } }
+
+</style>
+</head>
+<body>
+
+<div class="sky-bg">
+    <div class="sun-rays"></div>
+    <div class="sun"></div>
+    <div class="clouds-layer">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+        <div class="cloud c4"></div>
+        <div class="cloud c5"></div>
+    </div>
+    <div class="sky-ground"></div>
+</div>
+
+<button class="sound-btn" id="soundBtn" onclick="toggleSound()" title="音效開關">🔊</button>
+
+<div class="character-wrap" id="characterWrap">
+    <img src="assets/img/character.png" alt="關卡角色" onerror="this.parentElement.style.display='none'">
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<audio id="bgm" src="assets/audio/bgm.wav" loop preload="auto"></audio>
+<audio id="sfxWin" src="assets/audio/win.wav" preload="auto"></audio>
+
+<!-- ══════════════════════════════════
+     HOME SCREEN
+     ══════════════════════════════════ -->
+<div class="screen" id="homeScreen">
+    <div class="home-hero">
+        <p class="home-eyebrow" id="homeEyebrow">📖 閱讀密室逃脫</p>
+        <h1 class="home-main-title" id="homeMainTitle">新聞報道（一）</h1>
+        <p class="home-sub-title" id="homeSubTitle">北極冰原救援行動</p>
+        <p class="home-desc" id="homeDesc">閱讀新聞，分辨事實與意見，收集密碼碎片，幫助北極熊發出環保警號。</p>
+    </div>
+
+    <div class="sel-grid">
+        <div class="sel-panel">
+            <div class="sel-head">🎯 選擇難度</div>
+            <div class="choice-list">
+                <button class="choice-btn" id="cBeginner" onclick="pick('diff','beginner',this)">
+                    <span class="choice-icon">🌱</span>
+                    <div class="choice-info">
+                        <div class="choice-name">新手探索者</div>
+                        <div class="choice-hint">較短題目：理解事件、人物、原因</div>
+                    </div>
+                </button>
+                <button class="choice-btn" id="cExpert" onclick="pick('diff','expert',this)">
+                    <span class="choice-icon">🔥</span>
+                    <div class="choice-info">
+                        <div class="choice-name">高手挑戰者</div>
+                        <div class="choice-hint">進階題目：分辨事實、意見與推論</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <div class="sel-panel">
+            <div class="sel-head">🗝️ 選擇關卡數</div>
+            <div class="choice-list">
+                <button class="choice-btn" id="c5" onclick="pick('levels',5,this)">
+                    <span class="choice-icon">🚪</span>
+                    <div class="choice-info">
+                        <div class="choice-name">五關密室</div>
+                        <div class="choice-hint">約 3 分鐘，輕鬆體驗</div>
+                    </div>
+                </button>
+                <button class="choice-btn" id="c10" onclick="pick('levels',10,this)">
+                    <span class="choice-icon">🏯</span>
+                    <div class="choice-info">
+                        <div class="choice-name">十關迷城</div>
+                        <div class="choice-hint">約 5 分鐘，完整挑戰</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-start" id="btnStart" onclick="startGame()" disabled>✨ 開始逃脫</button>
+    <div class="divider"></div>
+    <p class="divider-note">每關答對即獲得密碼碎片 · 看清事實與意見，完成北極救援任務</p>
+</div>
+
+<!-- ══════════════════════════════════
+     GAME SCREEN
+     ══════════════════════════════════ -->
+<div class="screen hidden" id="gameScreen">
+    <button class="btn-back" onclick="goHome()">← 返回</button>
+    <div class="game-inner">
+        <div class="pg-wrap">
+            <div class="pg-meta">
+                <span class="pg-level" id="pgLevel">第 1 關</span>
+                <span class="pg-count" id="pgCount">0 / 5</span>
+            </div>
+            <div class="pg-track"><div class="pg-fill" id="pgFill" style="width:0%"></div></div>
+        </div>
+        <div class="frag-row" id="fragRow"></div>
+        <div class="scene-wrap">
+            <span class="scene-icon" id="sceneIcon">🕯️</span>
+            <div class="scene-body" id="sceneBody"></div>
+        </div>
+        <div class="q-card" id="qCard">
+            <div class="q-text" id="qText"></div>
+            <div class="ans-grid" id="ansGrid"></div>
+        </div>
+        <div class="fb-box" id="fbBox">
+            <div class="fb-head" id="fbHead"></div>
+            <div class="fb-explain" id="fbExplain"></div>
+            <div class="fb-frag" id="fbFrag">
+                <span>🔑 獲得碎片：</span>
+                <span class="fb-frag-char" id="fbFragChar"></span>
+            </div>
+        </div>
+        <div class="action-row">
+            <button class="btn-retry" id="btnRetry" onclick="retryLevel()">🔄 再試一次</button>
+            <button class="btn-next"  id="btnNext"  onclick="nextLevel()">下一關 →</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════
+     NAME INPUT SCREEN
+     ══════════════════════════════════ -->
+<div class="screen hidden" id="nameScreen">
+    <div class="name-wrap">
+        <div class="name-icon">🏆</div>
+        <h2 class="name-title">恭喜完成所有關卡！</h2>
+        <p class="name-sub">請輸入姓名，領取閱讀任務完成證書</p>
+        <div class="name-card">
+            <label class="name-label" for="nameInput">✏️ 學生姓名</label>
+            <input class="name-input" id="nameInput" type="text" placeholder="請輸入姓名" maxlength="10"
+                oninput="document.getElementById('btnConfirm').disabled = this.value.trim().length === 0">
+            <br>
+            <button class="btn-confirm" id="btnConfirm" onclick="showVictory()" disabled>
+                🎓 領取證書 →
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════
+     VICTORY SCREEN
+     ══════════════════════════════════ -->
+<div class="screen hidden" id="victoryScreen">
+    <div class="victory-wrap">
+        <div class="victory-icon">🎊</div>
+        <h2 class="victory-title">成功逃脫！</h2>
+        <p class="victory-sub">密碼碎片全數集齊，解開關卡的終極密語</p>
+
+        <div class="cert-box">
+            <div class="cert-seal" id="certSealText">老師<br>認證</div>
+            <div class="cert-header">✦ 閱讀理解密室逃脫 · 完成證書 ✦</div>
+            <div class="cert-title-zh">茲證明</div>
+            <div class="cert-student-name" id="certName">同學</div>
+            <div class="cert-text">已完成〈新聞報道（一）〉閱讀密室逃脫</div>
+            <div class="cert-text">難度：<strong id="certDiff">新手探索者</strong>　關卡：<strong id="certLevels">五關密室</strong></div>
+            <div class="cert-divider"></div>
+            <div class="cert-text" style="font-size:0.8rem;">解鎖密語</div>
+            <div class="cert-chars" id="certChars"></div>
+            <div class="cert-phrase" id="certPhrase"></div>
+            <div class="cert-divider"></div>
+            <div class="cert-score" id="certScore"></div>
+            <div class="cert-date" id="certDate"></div>
+        </div>
+
+        <p class="quote-block" id="victoryQuote">
+            「看新聞，不只看標題；找證據，才可分辨事實與意見。」<br>
+            <span class="quote-attr" id="victoryQuoteAttr">—— 〈新聞報道（一）〉閱讀任務</span>
+        </p>
+        <div class="final-btns">
+            <button class="btn-home"   onclick="goHome()">🏠 返回首頁</button>
+            <button class="btn-replay" onclick="replayGame()">🔄 再玩一次</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ─────────────────────────────────
+   STATIC DATA
+   (SCENARIOS 可以沿用，也可以針對不同課文修改場景敘述)
+   ───────────────────────────────── */
+const SCENARIOS = [
+    {
+        "icon": "🐻‍❄️",
+        "text": "你來到北冰洋海灘，發現一張新聞剪報。先找出事件重點，才能打開第一道冰門。"
+    },
+    {
+        "icon": "🧊",
+        "text": "冰面正在融化，請慢慢閱讀題目，分清「發生了甚麼」和「原因是甚麼」。"
+    },
+    {
+        "icon": "📰",
+        "text": "報紙標題閃著藍光。別只看表面，請找出新聞想提醒讀者的重點。"
+    },
+    {
+        "icon": "🔍",
+        "text": "你找到考察團留下的記錄。細心觀察數字和資料，判斷哪一句有證據支持。"
+    },
+    {
+        "icon": "📊",
+        "text": "牆上出現族羣數字和海冰資料。請根據課文回答，不要靠猜。"
+    },
+    {
+        "icon": "💬",
+        "text": "三位人士提出不同建議。請想一想：哪些是事實？哪些是意見？"
+    },
+    {
+        "icon": "🌡️",
+        "text": "溫度計升高，因果線索逐漸出現。找出排碳、海冰、海豹和北極熊之間的關係。"
+    },
+    {
+        "icon": "🧠",
+        "text": "網絡訊息真假難分。請用課文教你的方法，先看來源，再看證據。"
+    },
+    {
+        "icon": "🛟",
+        "text": "救援任務快完成了。請整理文章結構，找出作者怎樣一步步說明問題。"
+    },
+    {
+        "icon": "🌍",
+        "text": "最後冰門打開前，請完成終極提問：我們從這則新聞學到甚麼？"
+    }
+];
+
+/* ─────────────────────────────────
+   【自訂輸入區】
+   AI 產生器會在此置入特定教材的碎片與密語
+   ───────────────────────────────── */
+const FRAGMENTS = {
+    5:  ['分','辨','真','與','假'],
+    10: ['看','清','事','實','辨','明','意','見','救','熊']
+};
+const PHRASES = {
+    5:  '分辨真與假',
+    10: '看清事實，辨明意見，救助北極熊'
+};
+const DIFF_LABEL = { beginner:'🌱 新手探索者', expert:'🔥 高手挑戰者' };
+const LEVEL_LABEL = { 5:'🚪 五關密室', 10:'🏯 十關迷城' };
+
+/* ─────────────────────────────────
+   【自訂題庫區】
+   AI 產生器會在此置入 beginner (16題) 與 expert (16題)
+   正確答案請固定放在陣列第 0 項 (opts[0])，引擎會自動隨機打亂
+   ───────────────────────────────── */
+const QDB = {
+    "beginner": [
+        {
+            "q": "新聞報道的標題指出，哪一件事為全球暖化響起警號？",
+            "opts": [
+                "再有北極熊因缺少食物而餓死，反映全球暖化問題嚴重",
+                "有考察團到北冰洋旅遊後，發現海灘上有很多垃圾",
+                "有科學家在北極研究中心舉行會議，討論動物園管理",
+                "有愛護動物小組籌款，但報道沒有提及任何環境問題"
+            ],
+            "exp": "標題寫明「再有北極熊餓死　全球暖化響警號」，所以事件重點是北極熊餓死與全球暖化有關。"
+        },
+        {
+            "q": "考察團在哪裏發現死亡的北極熊？",
+            "opts": [
+                "在北冰洋某海灘上發現一頭已經死亡的北極熊",
+                "在城市動物園的展覽區內發現一頭生病的北極熊",
+                "在南極冰山旁邊發現一頭迷路多天的北極熊",
+                "在森林保護區內發現一頭受傷但仍能行走的北極熊"
+            ],
+            "exp": "課文第一段指出，考察團在北冰洋某海灘上發現一頭餓死的北極熊。"
+        },
+        {
+            "q": "課文指出，北極熊無法獵食的主要原因是甚麼？",
+            "opts": [
+                "全球氣候變暖令北極海冰加速融化，牠們難以捕食",
+                "北極熊突然不喜歡吃海豹，所以主動停止外出捕食",
+                "考察團在北冰洋進行活動，令北極熊全部躲進山洞",
+                "北極天氣變得太寒冷，所有海冰都變得更厚更堅硬"
+            ],
+            "exp": "課文指出全球氣候變暖令海冰加速融化，北極熊無法獵食，成為嚴重問題。"
+        },
+        {
+            "q": "那頭北極熊死前可能經歷過甚麼？",
+            "opts": [
+                "牠長途跋涉尋找食物不果，最後在疲累和飢餓中倒斃",
+                "牠被其他北極熊趕離巢穴，所以沒有地方休息和睡覺",
+                "牠被人類帶到臨時庇護所後，因不適應環境而死亡",
+                "牠被暴風雪困在研究中心附近，完全沒有機會走動"
+            ],
+            "exp": "楊柳明估計，北極熊因長途跋涉尋找食物不果，在疲累和飢餓中倒斃。"
+        },
+        {
+            "q": "「瘦得皮包骨頭」說明北極熊的身體情況怎樣？",
+            "opts": [
+                "牠非常消瘦，身體沒有脂肪，嚴重缺少食物",
+                "牠身體十分強壯，所以能在海冰上快速奔跑",
+                "牠只是毛色較白，外表看起來和普通北極熊不同",
+                "牠正在換毛，所以身體看起來暫時比較細小"
+            ],
+            "exp": "課文說北極熊沒有任何脂肪，瘦得皮包骨頭，顯然是嚴重缺少食物。"
+        },
+        {
+            "q": "現時有紀錄的北極熊族羣中，有多少個族羣數量正明顯下降？",
+            "opts": [
+                "八個族羣的數量正明顯下降，情況令人擔心",
+                "兩個族羣的數量正明顯下降，其餘全部增加",
+                "十二個族羣全部沒有改變，所以情況非常穩定",
+                "二萬五千個族羣正在下降，數字遠多於課文所說"
+            ],
+            "exp": "課文第三段指出，在十二個有紀錄的族羣中，八個族羣的數量正明顯下降。"
+        },
+        {
+            "q": "報告顯示，去年北極地區的海冰面積有甚麼情況？",
+            "opts": [
+                "海冰面積降至史上最低點，反映融化問題嚴重",
+                "海冰面積升至史上最高點，北極熊更容易生活",
+                "海冰面積完全沒有變化，科學家不需要繼續研究",
+                "海冰面積只在南極減少，與北極熊生活沒有關係"
+            ],
+            "exp": "課文第四段說，北極環境研究中心報告顯示，去年北極地區海冰面積降至史上最低點。"
+        },
+        {
+            "q": "課文指出，人類大量排碳會造成甚麼影響？",
+            "opts": [
+                "地球大氣溫度不斷升高，北極海冰逐漸融化",
+                "北極海冰變得更多更厚，北極熊有更多地方捕食",
+                "海豹數量快速增加，北極熊完全不會缺少食物",
+                "北極熊學會改吃植物，所以不再需要冰雪和海豹"
+            ],
+            "exp": "課文說人類大量排碳，使地球大氣溫度不斷升高，北極海冰逐漸融化。"
+        },
+        {
+            "q": "北極熊主要靠甚麼為生？",
+            "opts": [
+                "靠捕食冰雪下的海豹為生，所以需要海冰活動",
+                "靠吃海灘上的植物為生，所以不需要冰雪環境",
+                "靠人類每天人工餵飼為生，所以不需要自己獵食",
+                "靠飲用海水和雪水為生，所以不用尋找任何食物"
+            ],
+            "exp": "課文指出，北極熊生活在北極冰雪中，靠捕食冰雪下的海豹為生。"
+        },
+        {
+            "q": "如果全球變暖持續惡化，課文估計未來會出現甚麼後果？",
+            "opts": [
+                "未來幾十年內接近一半北極熊可能因饑餓而死亡",
+                "所有北極熊都會搬到城市生活，並由市民照顧",
+                "北極熊數量會立即增加一倍，完全不受海冰影響",
+                "北極所有海冰會在一年內完全恢復，問題自然消失"
+            ],
+            "exp": "課文第四段估計，未來幾十年內有接近一半北極熊因饑餓而死亡。"
+        },
+        {
+            "q": "「敲響了警鐘」在課文中主要表示甚麼意思？",
+            "opts": [
+                "提醒人類必須正視全球氣候變暖帶來的嚴重威脅",
+                "表示有人真的在北極敲鐘，叫北極熊離開海灘",
+                "表示考察團完成研究後，舉行慶祝活動和典禮",
+                "表示北極熊聽到鐘聲後，便能找到更多食物"
+            ],
+            "exp": "「敲響警鐘」是提醒和警告的意思，課文用來指出全球暖化是重大威脅。"
+        },
+        {
+            "q": "環保專家許兆明提出甚麼建議？",
+            "opts": [
+                "可考慮進行人工餵飼，以幫助挽救北極熊",
+                "可考慮停止所有科學考察，避免記錄北極熊數量",
+                "可考慮把北極熊全部送往熱帶森林長期生活",
+                "可考慮叫市民到北極旅行，親自尋找所有北極熊"
+            ],
+            "exp": "最後一段寫明，環保專家許兆明提議可考慮進行人工餵飼。"
+        },
+        {
+            "q": "錢海虹教授認為可以怎樣幫助北極熊？",
+            "opts": [
+                "暫時把北極熊安置在臨時庇護所，給牠們安全地方",
+                "立即停止所有保育行動，等待北極熊自己解決問題",
+                "把所有北極熊送到沙漠，讓牠們學習新的生活方式",
+                "只在報紙上寫文章，不需要提出任何實際幫助方法"
+            ],
+            "exp": "課文最後一段說，錢海虹教授認為可考慮暫時把北極熊安置在臨時庇護所。"
+        },
+        {
+            "q": "馮天華表示會怎樣支持北極熊保護團體？",
+            "opts": [
+                "如保護團體需要資助，他會發動市民踴躍捐錢",
+                "他會請市民不要理會北極熊，因為問題並不嚴重",
+                "他會要求考察團停止公布資料，避免市民知道真相",
+                "他會把北極熊全部買下來，放在私人地方飼養"
+            ],
+            "exp": "馮天華表示，如北極熊保護團體需要資助，他會發動市民踴躍捐錢。"
+        },
+        {
+            "q": "這篇課文屬於哪一類文章？",
+            "opts": [
+                "新聞報道，因為它交代事件、資料來源、報告和不同人士意見",
+                "童話故事，因為主角一定會用魔法救回所有北極熊",
+                "日記文章，因為全文只記錄作者一天內的個人心情",
+                "說明書，因為全文主要教人如何操作一部環保機器"
+            ],
+            "exp": "課文有報章日期、報社、消息來源、事件、報告和專家意見，屬於新聞報道。"
+        },
+        {
+            "q": "這篇新聞最想提醒讀者甚麼？",
+            "opts": [
+                "全球暖化正威脅北極熊和地球生物，人類應關注環境問題",
+                "北極熊只是一種普通動物，牠們的生死與人類完全無關",
+                "所有環保建議一定即時成功，所以大家不用再擔心",
+                "只要多看新聞報道，全球暖化問題就會自動解決"
+            ],
+            "exp": "課文以北極熊餓死事件提醒人類，全球氣候變暖是地球生物面臨的重大威脅。"
+        }
+    ],
+    "expert": [
+        {
+            "q": "從新聞標題看，作者把北極熊餓死和全球暖化連在一起，主要有甚麼作用？",
+            "opts": [
+                "用具體事件帶出全球暖化的嚴重性，吸引讀者關注環境危機",
+                "把北極熊餓死寫成娛樂新聞，讓讀者只注意奇特事件",
+                "說明北極熊死亡只屬個別意外，與全球氣候沒有關係",
+                "強調考察團旅程十分精彩，重點不在環境問題本身"
+            ],
+            "exp": "標題以「再有北極熊餓死」帶出「全球暖化響警號」，把具體事件提升到環境警示層面。"
+        },
+        {
+            "q": "第一段在新聞報道中主要承擔甚麼功能？",
+            "opts": [
+                "概括交代消息來源、事件地點、原因和可能後果，讓讀者先掌握重點",
+                "詳細描寫每位考察團成員的背景，使讀者認識所有人物",
+                "集中引用市民留言，讓讀者先知道社會各界的情緒反應",
+                "只介紹北極熊外形特徵，暫時不交代事件原因和影響"
+            ],
+            "exp": "第一段像新聞導語，交代消息來源、發現地點、全球暖化、海冰融化和更多北極熊可能死亡。"
+        },
+        {
+            "q": "第二段描寫北極熊「沒有任何脂肪」「皮包骨頭」，有甚麼表達效果？",
+            "opts": [
+                "用具體身體狀況呈現飢餓的嚴重程度，令事件更有真實感",
+                "用輕鬆幽默語氣描述北極熊外表，減低讀者的憂慮",
+                "用誇張幻想手法把北極熊寫成神話角色，突出故事性",
+                "只為了說明北極熊毛色漂亮，與死亡原因沒有直接關係"
+            ],
+            "exp": "具體的身體描寫能幫助讀者想像北極熊缺糧情況，加強新聞事件的震撼力。"
+        },
+        {
+            "q": "「北極熊死亡事件並非偶然」一句，在文章結構上有甚麼作用？",
+            "opts": [
+                "由個別死亡事件轉入整體族羣數量下降，擴大問題層面",
+                "把前文全部否定，說明北極熊其實不是因飢餓而死亡",
+                "結束全文，表示作者已不需要再提供任何資料和證據",
+                "轉入介紹環保專家的私人生活，與北極熊數量無關"
+            ],
+            "exp": "這句承上啟下，把一頭北極熊的死亡推展到多個族羣下降的整體問題。"
+        },
+        {
+            "q": "文中「十二個族羣」「二萬五千頭」「八個族羣下降」等數字有甚麼作用？",
+            "opts": [
+                "提供較具體的資料支持，讓讀者明白問題不是單一事件",
+                "使文章看起來較長，但這些數字本身沒有任何說服作用",
+                "用來取代所有文字說明，所以讀者不必理解段落內容",
+                "表示作者只關心統計表，完全不重視北極熊的生命"
+            ],
+            "exp": "新聞常以數字增加資料性和說服力，這些數字顯示北極熊族羣下降並非偶然。"
+        },
+        {
+            "q": "第四段主要建立了哪一條因果鏈？",
+            "opts": [
+                "人類大量排碳令氣溫上升，海冰融化，海豹減少，北極熊缺糧死亡",
+                "北極熊數量增加令海豹減少，於是人類需要大量排碳取暖",
+                "海冰面積增加令北極熊無法行走，最後全部被迫搬到城市",
+                "考察團發現北極熊死亡，所以北極海冰才開始慢慢融化"
+            ],
+            "exp": "第四段清楚建立「排碳—升溫—海冰融化—海豹減少—北極熊饑餓」的因果關係。"
+        },
+        {
+            "q": "哪一項屬於課文中的「事實」？",
+            "opts": [
+                "考察團在北冰洋某海灘發現一頭死亡數天的北極熊",
+                "許兆明認為人工餵飼一定是最完美而且沒有風險的方法",
+                "讀者應該立刻把所有積蓄捐給北極熊保護團體",
+                "北極熊死亡事件比世界上所有環境問題都更加重要"
+            ],
+            "exp": "「發現一頭死亡數天的北極熊」是可被報道和查證的事件；其他多屬判斷或意見。"
+        },
+        {
+            "q": "哪一項較接近課文中的「意見」？",
+            "opts": [
+                "錢海虹教授認為可考慮暫時把北極熊安置在臨時庇護所",
+                "北極環境研究中心報告顯示去年海冰面積降至史上最低點",
+                "國際自然環保協會指出現時有十二個有紀錄的北極熊族羣",
+                "考察團上月到北冰洋考察期間，在海灘發現死亡北極熊"
+            ],
+            "exp": "「認為可考慮」是專家提出的看法和建議，屬於意見；其他較偏向資料或事件陳述。"
+        },
+        {
+            "q": "課文同時引用環保專家、學者和愛護動物小組主席的說法，主要目的可能是甚麼？",
+            "opts": [
+                "呈現不同人士提出的保護方法，讓讀者看到可行行動方向",
+                "證明所有人都採用完全相同方法，文章沒有任何討論空間",
+                "轉移焦點到人物名氣，讓讀者忘記全球暖化的成因",
+                "說明新聞報道只需要訪問名人，不需要交代任何事實"
+            ],
+            "exp": "最後一段列舉人工餵飼、庇護所、捐款等方法，讓讀者知道不同人士的建議。"
+        },
+        {
+            "q": "若要判斷「人工餵飼」是否可行，最需要進一步查找甚麼資料？",
+            "opts": [
+                "人工餵飼的成本、風險、長期效果，以及對北極熊野外生存的影響",
+                "提出建議者的名字是否好聽，是否容易讓學生記住和朗讀",
+                "北極熊是否喜歡報紙版面設計，能否看懂新聞標題",
+                "捐款宣傳海報是否漂亮，能否吸引更多人在網上留言"
+            ],
+            "exp": "批判思考不只接受建議，也要追問成本、風險、長遠成效和對動物生活的影響。"
+        },
+        {
+            "q": "課文說「接近一半北極熊因饑餓而死亡」屬於甚麼性質的內容？",
+            "opts": [
+                "根據現有情況作出的估計和預測，提醒讀者問題可能惡化",
+                "已經完全發生的歷史事實，所以不需要再等待時間驗證",
+                "作者的個人願望，表示他希望北極熊數量大幅下降",
+                "一項與全球暖化無關的娛樂資料，只用來增加趣味"
+            ],
+            "exp": "「估計未來幾十年內」表示這是基於資料推算的未來預測。"
+        },
+        {
+            "q": "這篇報道怎樣幫助讀者理解「事實與意見」？",
+            "opts": [
+                "它先交代可查證事件和報告資料，再列出不同人士的保育建議",
+                "它完全沒有事實，只由多位專家自由發表個人心情",
+                "它完全沒有意見，最後一段所有建議都已被證明必然成功",
+                "它只要求讀者記住人物姓名，不需要分辨資料性質"
+            ],
+            "exp": "課文前半提供事件、數字、報告；後半呈現專家和團體的建議，適合練習分辨事實與意見。"
+        },
+        {
+            "q": "如果學生在網上看到「北極熊明年一定全部滅絕」的訊息，最合適的做法是甚麼？",
+            "opts": [
+                "查看可靠來源和證據，分辨它是事實、估計還是誇張說法",
+                "立即轉發給所有同學，因為可怕的消息一定是真實的",
+                "只看標題便下結論，因為標題通常已包含全部證據",
+                "完全不看任何資料，因為環境新聞一定令人不開心"
+            ],
+            "exp": "課文目標可延伸到網絡資訊判讀：看到絕對化說法，要查來源、證據和語氣。"
+        },
+        {
+            "q": "文章用「全球暖化響警號」作標題，語氣有何特點？",
+            "opts": [
+                "帶有警示意味，提醒讀者這不是普通動物新聞，而是環境危機",
+                "語氣十分輕鬆，主要想讓讀者覺得北極熊事件很有趣",
+                "語氣完全中立，沒有任何提醒讀者關注問題的意思",
+                "語氣偏向廣告宣傳，主要推銷北極旅行和研究中心"
+            ],
+            "exp": "「響警號」帶有明顯警示色彩，指向全球暖化的危機。"
+        },
+        {
+            "q": "為甚麼這篇報道不只停留在「一頭北極熊死亡」？",
+            "opts": [
+                "因為作者用報告、數字和因果分析指出事件背後有全球暖化問題",
+                "因為作者其實想寫一篇旅遊文章，所以不需要集中在死亡事件",
+                "因為北極熊死亡只是虛構情節，文章真正主題是寫作技巧",
+                "因為報道的目的只是介紹三位人士姓名，環境問題並不重要"
+            ],
+            "exp": "文章由個案推展到族羣下降、海冰最低點、排碳與未來威脅，凸顯背後的環境問題。"
+        },
+        {
+            "q": "若要為這篇報道寫一個最合適的學習重點，哪一項最好？",
+            "opts": [
+                "從新聞資料中分辨事實與意見，並思考全球暖化對生命的影響",
+                "背誦所有人物姓名，不需要理解他們提出建議的原因",
+                "學習描寫北極熊外形，然後創作一篇神話冒險故事",
+                "只記住報紙日期，忽略標題、數字、原因和環保建議"
+            ],
+            "exp": "課文屬「時事觸覺——事實與意見」，內容亦提醒學生思考全球暖化和保育。"
+        }
+    ]
+};
+
+/* ─────────────────────────────────
+   SOUND
+   ───────────────────────────────── */
+let soundOn = true;
+const bgm    = document.getElementById('bgm');
+const sfxWin = document.getElementById('sfxWin');
+
+function toggleSound() {
+    soundOn = !soundOn;
+    document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) {
+        bgm.play().catch(()=>{});
+    } else {
+        bgm.pause();
+        sfxWin.pause();
+    }
+}
+
+function playBGM() {
+    if (!soundOn) return;
+    bgm.volume = 0.45;
+    const attempt = bgm.play();
+    if (attempt && attempt.catch) attempt.catch(() => {
+        document.getElementById('soundBtn').textContent = '🔈';
+        document.getElementById('soundBtn').title = '請按一下開啟音樂';
+    });
+}
+function stopBGM() { bgm.pause(); bgm.currentTime = 0; }
+function playWin() {
+    if (!soundOn) return;
+    bgm.pause();
+    sfxWin.volume = 0.75;
+    sfxWin.currentTime = 0;
+    const attempt = sfxWin.play();
+    if (attempt && attempt.catch) attempt.catch(()=>{});
+}
+
+document.addEventListener('click', function startBGM() {
+    playBGM();
+    document.removeEventListener('click', startBGM);
+}, { once: true });
+
+/* ─────────────────────────────────
+   GAME STATE
+   ───────────────────────────────── */
+let G = {
+    diff: null, levels: null,
+    cur: 0, correct: 0,
+    questions: [], studentName: '', currentAnsIdx: 0
+};
+
+/* ─────────────────────────────────
+   SELECTION
+   ───────────────────────────────── */
+function pick(type, val, el) {
+    if (type === 'diff') {
+        document.querySelectorAll('#cBeginner,#cExpert').forEach(b => b.classList.remove('picked'));
+        G.diff = val;
+    } else {
+        document.querySelectorAll('#c5,#c10').forEach(b => b.classList.remove('picked'));
+        G.levels = val;
+    }
+    el.classList.add('picked');
+    document.getElementById('btnStart').disabled = !(G.diff && G.levels);
+}
+
+/* ─────────────────────────────────
+   SCREEN TRANSITIONS
+   ───────────────────────────────── */
+function switchTo(id, afterFn) {
+    const ov = document.getElementById('overlay');
+    ov.classList.add('on');
+    setTimeout(() => {
+        document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+        if (afterFn) afterFn();
+        ov.classList.remove('on');
+    }, 340);
+}
+
+function goHome() {
+    stopBGM();
+    G = { diff: null, levels: null, cur: 0, correct: 0, questions: [], studentName: '', currentAnsIdx: 0 };
+    document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('picked'));
+    document.getElementById('btnStart').disabled = true;
+    switchTo('homeScreen');
+}
+
+/* ─────────────────────────────────
+   GAME START
+   ───────────────────────────────── */
+function startGame() {
+    const pool = [...QDB[G.diff]];
+    // Shuffle pool
+    for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    G.questions = pool.slice(0, G.levels);
+    G.cur = 0; G.correct = 0;
+    playBGM();
+    switchTo('gameScreen', () => {
+        buildFragRow();
+        renderLevel();
+    });
+}
+
+function buildFragRow() {
+    const row = document.getElementById('fragRow');
+    row.innerHTML = '';
+    FRAGMENTS[G.levels].forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'frag-slot'; d.id = `fs${i}`;
+        d.textContent = '？';
+        row.appendChild(d);
+    });
+}
+
+/* ─────────────────────────────────
+   RENDER LEVEL
+   ───────────────────────────────── */
+function renderLevel() {
+    const q  = G.questions[G.cur];
+    const sc = SCENARIOS[G.cur % SCENARIOS.length];
+    const LT = ['A','B','C','D'];
+
+    document.getElementById('pgLevel').textContent = `第 ${G.cur + 1} 關`;
+    document.getElementById('pgCount').textContent  = `${G.cur} / ${G.levels}`;
+    document.getElementById('pgFill').style.width   = `${(G.cur / G.levels) * 100}%`;
+    document.getElementById('sceneIcon').textContent = sc.icon;
+    document.getElementById('sceneBody').textContent  = sc.text;
+    document.getElementById('qText').textContent = q.q;
+
+    // Options shuffler (正確答案隨機排列，不固定在第一個)
+    const perm = [0, 1, 2, 3];
+    for (let i = perm.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [perm[i], perm[j]] = [perm[j], perm[i]];
+    }
+    const displayOpts = perm.map(idx => q.opts[idx]);
+    G.currentAnsIdx = perm.indexOf(0); 
+
+    const grid = document.getElementById('ansGrid');
+    grid.innerHTML = '';
+    displayOpts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'ans-btn'; btn.id = `ab${i}`;
+        btn.innerHTML = `<span class="ans-badge">${LT[i]}</span><span>${opt}</span>`;
+        btn.onclick = () => handleAnswer(i);
+        grid.appendChild(btn);
+    });
+
+    document.getElementById('fbBox').className = 'fb-box';
+    document.getElementById('fbFrag').className = 'fb-frag';
+    document.getElementById('btnRetry').style.display = 'none';
+    document.getElementById('btnNext').style.display  = 'none';
+}
+
+/* ─────────────────────────────────
+   ANSWER HANDLING
+   ───────────────────────────────── */
+function handleAnswer(idx) {
+    const q = G.questions[G.cur];
+    document.querySelectorAll('.ans-btn').forEach(b => b.disabled = true);
+
+    if (idx === G.currentAnsIdx) {
+        document.getElementById(`ab${idx}`).classList.add('correct');
+        G.correct++;
+        showFeedback(true, q.exp);
+        setTimeout(() => {
+            const slot = document.getElementById(`fs${G.cur}`);
+            if (slot) { slot.textContent = FRAGMENTS[G.levels][G.cur]; slot.classList.add('lit'); }
+        }, 600);
+        document.getElementById('fbFragChar').textContent = FRAGMENTS[G.levels][G.cur];
+        document.getElementById('fbFrag').className = 'fb-frag show';
+        document.getElementById('btnNext').style.display = 'inline-block';
+    } else {
+        document.getElementById(`ab${idx}`).classList.add('wrong');
+        document.getElementById(`ab${G.currentAnsIdx}`).classList.add('correct');
+        const card = document.getElementById('qCard');
+        card.classList.add('shaking');
+        card.addEventListener('animationend', () => card.classList.remove('shaking'), { once: true });
+        showFeedback(false, q.exp);
+        document.getElementById('btnRetry').style.display = 'inline-block';
+        document.getElementById('btnNext').style.display  = 'inline-block';
+    }
+}
+
+function showFeedback(ok, explain) {
+    const box = document.getElementById('fbBox');
+    box.className = 'fb-box show ' + (ok ? 'fb-ok' : 'fb-ng');
+    document.getElementById('fbHead').textContent    = ok ? '✅ 答對了！密碼碎片已解鎖' : '❌ 答案有誤，請參考解析';
+    document.getElementById('fbExplain').textContent = explain;
+}
+
+function retryLevel() { renderLevel(); }
+
+function nextLevel() {
+    G.cur++;
+    if (G.cur >= G.levels) {
+        stopBGM();
+        showNameScreen();
+    } else {
+        const ov = document.getElementById('overlay');
+        ov.classList.add('on');
+        setTimeout(() => { renderLevel(); ov.classList.remove('on'); }, 340);
+    }
+}
+
+/* ─────────────────────────────────
+   NAME INPUT
+   ───────────────────────────────── */
+function showNameScreen() {
+    switchTo('nameScreen', () => {
+        document.getElementById('nameInput').value = '';
+        document.getElementById('btnConfirm').disabled = true;
+    });
+}
+
+/* ─────────────────────────────────
+   VICTORY
+   ───────────────────────────────── */
+function showVictory() {
+    G.studentName = document.getElementById('nameInput').value.trim() || '同學';
+    switchTo('victoryScreen', () => {
+        document.getElementById('certName').textContent = G.studentName;
+        document.getElementById('certDiff').textContent  = DIFF_LABEL[G.diff];
+        document.getElementById('certLevels').textContent = LEVEL_LABEL[G.levels];
+
+        const chars = document.getElementById('certChars');
+        chars.innerHTML = '';
+        FRAGMENTS[G.levels].forEach((ch, i) => {
+            const d = document.createElement('div');
+            d.className = 'cert-char'; d.textContent = ch;
+            d.style.animationDelay = `${i * 0.12}s`;
+            chars.appendChild(d);
+        });
+
+        document.getElementById('certPhrase').textContent = PHRASES[G.levels];
+        const pct = Math.round((G.correct / G.levels) * 100);
+        document.getElementById('certScore').textContent = `完成 ${G.correct} / ${G.levels} 關 · 一次答對率 ${pct}%`;
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()} 年 ${now.getMonth()+1} 月 ${now.getDate()} 日`;
+        document.getElementById('certDate').textContent = `完成日期：${dateStr}`;
+
+        playWin();
+        launchConfetti();
+    });
+}
+
+function replayGame() {
+    G.cur = 0; G.correct = 0;
+    const pool = [...QDB[G.diff]];
+    for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    G.questions = pool.slice(0, G.levels);
+    playBGM();
+    switchTo('gameScreen', () => { buildFragRow(); renderLevel(); });
+}
+
+/* Confetti effect */
+function launchConfetti() {
+    const palette = ['#1e88e5','#FFD600','#43a047','#e53935','#8e24aa','#ff8f00','#fff'];
+    for (let i = 0; i < 110; i++) {
+        setTimeout(() => {
+            const p = document.createElement('div');
+            p.className = 'confetti-p';
+            const sz = Math.random() * 11 + 5;
+            const isRound = Math.random() > 0.5;
+            p.style.cssText = [
+                `left:${(Math.random()*100).toFixed(1)}vw`,
+                `top:-16px`,
+                `width:${sz}px`,
+                `height:${sz * (isRound ? 1 : 0.45)}px`,
+                `background:${palette[Math.floor(Math.random()*palette.length)]}`,
+                `border-radius:${isRound ? '50%' : '2px'}`,
+                `--dur:${(Math.random()*2+2.5).toFixed(1)}s`,
+                `--dl:0s`
+            ].join(';');
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 5500);
+        }, i * 38);
+    }
+}
+
+document.getElementById('nameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !document.getElementById('btnConfirm').disabled) showVictory();
+});
+</script>
+
+</body>
+</html>
